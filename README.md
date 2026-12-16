@@ -19,7 +19,7 @@ RTE, the French grid operator, has to forecast electricity demand every day to k
 |---|---|---|
 | 1 | Setup and data download | Done |
 | 2 | Data exploration (patterns by hour, day, season, temperature) | Done |
-| 3 | Models: simple baseline, then gradient boosting; compare with RTE's forecast | Working |
+| 3 | Models: simple baseline, then gradient boosting; compare with RTE's forecast | Done |
 | 4 | Prediction API with FastAPI and Docker | |
 | 5 | Daily pipeline with Airflow, data checks with Great Expectations, PostgreSQL | |
 | 6 | Monitoring with Grafana, final results | |
