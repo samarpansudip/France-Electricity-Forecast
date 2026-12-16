@@ -3,6 +3,7 @@ name = "france-electricity"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.168.1",
     "holidays>=0.111",
     "ipykernel>=7.4.0",
     "jupyter>=1.1.1",
@@ -12,4 +13,5 @@ dependencies = [
     "requests>=2.34.2",
     "scikit-learn>=1.10.0",
     "seaborn>=0.13.2",
+    "uvicorn[standard]>=0.58.0",
 ]
