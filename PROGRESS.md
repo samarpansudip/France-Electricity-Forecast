@@ -19,7 +19,7 @@ Forecast France's next-day electricity consumption from RTE eCO2mix open data an
 
 ## Session log
 ### 2026-12-11
-- Did: created the Claude Project, received the starter project files
+-- Did: Planned the project, set up uv and Git, downloaded RTE eCO2mix data
 - Learned:
 - Next: install tools, run scripts/download_data.py, first commit and push to GitHub
 
