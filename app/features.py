@@ -15,3 +15,11 @@ def add_calendar_features(df):
     out["dayofyear"] = out.index.dayofyear
     out["holiday"] = [int(d in FR_HOLIDAYS) for d in out.index.date]
     return out
+
+
+def add_lag_features(df, history):
+    out = df.copy()
+    for name, hours in [("lag_2d", 48), ("lag_7d", 168)]:
+        earlier = out.index - pd.Timedelta(hours=hours)
+        out[name] = history.reindex(earlier).values
+    return out
