@@ -18,4 +18,3 @@ data/processed/
 
 # Models
 models/*.pkl
-models/*.joblib
