@@ -19,12 +19,13 @@ Forecast France's next-day electricity consumption from RTE eCO2mix open data an
 
 ## Session log
 ### 2026-12-11
--- Did: Planned the project, set up uv and Git, downloaded RTE eCO2mix data
-- Learned:
+- Did: Planned the project, set up uv and Git, downloaded RTE eCO2mix data
+- Learned: how uv creates a project environment and how a first Git commit and push works.
 - Next: install tools, run scripts/download_data.py, first commit and push to GitHub
 
-## 2026-12-16
+### 2026-12-16
 - Fixed VS Code kernel: open the project root folder and use the .venv Python
 - Step 3: scatter plot of daily consumption vs temperature, a hockey-stick shape (heating on cold days, flat around 15-18 °C, small air-conditioning rise when hot)
 - Step 4: fitted a line on cold weekdays (< 15 °C, 1314 days, without 2020-2021): about 2,392 MW more per 1 °C colder
 - Next: test thresholds 12/15/18 °C, then start building model features (temperature, day of week, holidays)
+- Learned: consumption rises ~2,400 MW per °C of cold (electric heating); raw data stays out of Git via .gitignore.
