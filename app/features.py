@@ -23,3 +23,10 @@ def add_lag_features(df, history):
         earlier = out.index - pd.Timedelta(hours=hours)
         out[name] = history.reindex(earlier).values
     return out
+
+
+
+def build_features(df, history):
+    out = add_calendar_features(df)
+    out = add_lag_features(out, history)
+    return out[FEATURES]
