@@ -29,6 +29,7 @@ RTE, the French grid operator, has to forecast electricity demand every day to k
 - RTE's own day-ahead forecast has an average error of 1,324 MW (2.67%) in 2025. This is the number to beat.
 - Consumption rises by about 2,400 MW for every 1 °C of cold. I fitted a line on weekdays below 15 °C, without 2020-2021. The slope is 2,176 to 2,392 MW per °C when the threshold changes between 12 and 18 °C.
 - Consumption is flat above about 15 to 18 °C, because heating is off.
+- My LightGBM model: 2.49% error on 2025 (baseline 6.45%, RTE 2.68%)
 
 ## How to run
 
