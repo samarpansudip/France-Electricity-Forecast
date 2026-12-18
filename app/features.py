@@ -10,9 +10,9 @@ FR_HOLIDAYS = holidays.France(years=range(2012, 2031))
 def add_calendar_features(df):
     out = df.copy()
     out["hour"] = out.index.hour + out.index.minute / 60
-    out["dayofweek"] = out.index.dayofweek
+    out["dayofweek"] = out.index.day_of_week
     out["month"] = out.index.month
-    out["dayofyear"] = out.index.dayofyear
+    out["dayofyear"] = out.index.day_of_year
     out["holiday"] = [int(d in FR_HOLIDAYS) for d in out.index.date]
     return out
 
