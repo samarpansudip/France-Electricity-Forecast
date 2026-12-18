@@ -1,7 +1,7 @@
 from datetime import date
 
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.predictor import forecast_day
 
@@ -10,7 +10,7 @@ app = FastAPI(title="France electricity forecast")
 
 class PredictRequest(BaseModel):
     day: date
-    temp: float
+    temp: float = Field(ge=-30, le=50)
 
 
 @app.get("/health")
