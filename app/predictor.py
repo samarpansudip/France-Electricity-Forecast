@@ -12,6 +12,10 @@ history.index = pd.to_datetime(history.index, utc=True).tz_convert("Europe/Paris
 history = history["consommation"]
 
 
+# the days we can forecast: the lags need 7 days before and 2 days before
+FIRST_DAY = (history.index.min() + pd.Timedelta(hours=168)).date()
+LAST_DAY = (history.index.max() + pd.Timedelta(hours=48)).date()
+
 def forecast_day(day, temp):
     start = pd.Timestamp(day).tz_localize("Europe/Paris")
     end = (pd.Timestamp(day) + pd.Timedelta(days=1)).tz_localize("Europe/Paris")
