@@ -13,7 +13,7 @@ Forecast France's next-day electricity consumption from RTE eCO2mix open data an
 - [x] 1 Setup and data
 - [x] 2 Exploration
 - [x] 3 Models
-- [ ] 4 API and Docker
+- [x] 4 API and Docker
 - [ ] 5 Pipeline (Airflow, data checks, PostgreSQL)
 - [ ] 6 Monitoring and finish
 
@@ -37,3 +37,10 @@ Forecast France's next-day electricity consumption from RTE eCO2mix open data an
 - LightGBM: 2.39% on 2024, 2.49% on 2025 (RTE: 2.68%, but my model uses real temperature)
 - Fixed a daylight-saving bug: lags use 168h/48h, not 7D/2D
 - Next: Phase 4, save the model and serve forecasts with FastAPI
+
+### 2026-12-18 (Phase 4, end)
+- Added input checks: temperature between -30 and 50, and day inside the history window (422 error otherwise).
+- Wrote 4 pytest tests (health, plausible forecast, bad temperature, bad day). All pass.
+- Packaged the API in Docker (python:3.12-slim, libgomp1 for LightGBM). The container gives the same forecast as my PC.
+- Learned: the model needs the same features and the same order in training and in the API; always test with bad inputs.
+- Next: Phase 5, a pipeline (Airflow, data checks, PostgreSQL) that keeps history.csv fresh.
