@@ -31,6 +31,22 @@ RTE, the French grid operator, has to forecast electricity demand every day to k
 - Consumption is flat above about 15 to 18 °C, because heating is off.
 - My LightGBM model: 2.49% error on 2025 (baseline 6.45%, RTE 2.68%)
 
+## Run the API
+
+Build and run with Docker:
+
+    docker build -t france-electricity-api .
+    docker run --rm -p 8000:8000 france-electricity-api
+
+Then open http://127.0.0.1:8000/docs and try `POST /predict`, for example:
+
+    {"day": "2026-08-25", "temp": 20}
+
+The API forecasts one day (48 half-hours, in MW) from the day and the mean temperature.
+It only accepts days covered by `app/data/history.csv`, because the model uses the consumption of 2 and 7 days before.
+
+Run the tests with `uv run pytest`.
+
 ## How to run
 
 ```bash
