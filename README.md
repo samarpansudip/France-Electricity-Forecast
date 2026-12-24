@@ -82,17 +82,11 @@ The first start builds the Airflow image, which takes a few minutes.
 
 | Service | Address | Login |
 |---|---|---|
-| Airflow | http://localhost:8081 | `admin`, password generated at start (see below) |
+| Airflow | http://localhost:8081 | `admin` / `AIRFLOW_ADMIN_PASSWORD` from `.env` |
 | Grafana | http://localhost:3001 | `admin` / `admin` (first login) |
 | PostgreSQL | localhost:5433 | from `.env` |
 
-The Airflow password is created at the first start:
-
-```bash
-docker compose exec airflow cat /opt/airflow/simple_auth_manager_passwords.json.generated
-```
-
-In Airflow, turn on the DAG `electricity_pipeline` and press Trigger. When it is green, open Grafana and the dashboard "France electricity consumption". The DAG downloads the last 15 days each time, so the first run already has enough history for the forecast.
+In Airflow, the DAG `electricity_pipeline` is already switched on. Press Trigger to run it now. When it is green, open Grafana and the dashboard "France electricity consumption". The DAG downloads the last 15 days each time, so the first run already has enough history for the forecast.
 
 **3. API:**
 
