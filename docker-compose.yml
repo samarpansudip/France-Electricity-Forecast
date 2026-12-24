@@ -25,5 +25,16 @@ services:
     depends_on:
       - db
 
+  grafana:
+    image: grafana/grafana:latest
+    env_file: .env
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+    depends_on:
+      - db
+
 volumes:
   pgdata:

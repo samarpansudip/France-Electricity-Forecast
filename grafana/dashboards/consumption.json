@@ -1,0 +1,55 @@
+{
+  "title": "France electricity consumption",
+  "uid": "france-consumption",
+  "schemaVersion": 39,
+  "time": { "from": "now-3d", "to": "now" },
+  "refresh": "5m",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Latest consumption (MW)",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 5 },
+      "datasource": { "type": "postgres", "uid": "electricity-db" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT consommation FROM consumption ORDER BY date_heure DESC LIMIT 1"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Peak in selected period (MW)",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 5 },
+      "datasource": { "type": "postgres", "uid": "electricity-db" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT max(consommation) AS peak FROM consumption WHERE $__timeFilter(date_heure)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Consumption every 30 minutes (MW)",
+      "gridPos": { "x": 0, "y": 5, "w": 24, "h": 11 },
+      "datasource": { "type": "postgres", "uid": "electricity-db" },
+      "fieldConfig": { "defaults": { "unit": "none", "custom": { "lineWidth": 2 } }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_heure AS time, consommation FROM consumption WHERE $__timeFilter(date_heure) ORDER BY 1"
+        }
+      ]
+    }
+  ]
+}
