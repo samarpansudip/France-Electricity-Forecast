@@ -1,4 +1,5 @@
 """Download the last few days of national consumption from ODRE (RTE real-time data)."""
+
 from datetime import datetime, timedelta, timezone
 
 import pandas as pd

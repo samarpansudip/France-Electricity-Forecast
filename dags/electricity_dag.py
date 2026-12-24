@@ -1,4 +1,5 @@
 """Daily pipeline: download recent consumption, check it, load it into PostgreSQL, then forecast."""
+
 import sys
 from datetime import datetime
 
@@ -18,7 +19,7 @@ TMP_FILE = "/tmp/recent.csv"
 
 
 def download():
-    df = fetch_recent(days=10)  # the model needs the last 7 days as lags
+    df = fetch_recent(days=15)  # the model needs the last 7 days as lags
     df.to_csv(TMP_FILE, index=False)
     print(f"Downloaded {len(df)} rows")
 

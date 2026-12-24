@@ -32,7 +32,9 @@ def download(url: str, output_file: Path) -> None:
     with requests.get(url, stream=True, timeout=300) as response:
         response.raise_for_status()  # stop with an error if the server says no
         with open(output_file, "wb") as f:
-            for chunk in response.iter_content(chunk_size=1024 * 1024):  # 1 MB at a time
+            for chunk in response.iter_content(
+                chunk_size=1024 * 1024
+            ):  # 1 MB at a time
                 f.write(chunk)
     size_mb = output_file.stat().st_size / 1e6
     print(f"Saved to {output_file} ({size_mb:.1f} MB)")

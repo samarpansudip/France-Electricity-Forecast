@@ -2,7 +2,16 @@ import holidays
 import pandas as pd
 
 # the order the model was trained with
-FEATURES = ["hour", "dayofweek", "month", "dayofyear", "holiday", "temp", "lag_7d", "lag_2d"]
+FEATURES = [
+    "hour",
+    "dayofweek",
+    "month",
+    "dayofyear",
+    "holiday",
+    "temp",
+    "lag_7d",
+    "lag_2d",
+]
 
 FR_HOLIDAYS = holidays.France(years=range(2012, 2031))
 
@@ -25,12 +34,7 @@ def add_lag_features(df, history):
     return out
 
 
-
 def build_features(df, history):
     out = add_calendar_features(df)
     out = add_lag_features(out, history)
     return out[FEATURES]
-
-
-
-

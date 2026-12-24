@@ -1,4 +1,5 @@
 """Forecast the next days with the saved model and store them in the table `forecasts`."""
+
 import sys
 from pathlib import Path
 
@@ -35,10 +36,14 @@ def get_temperatures(past_days=3, forecast_days=2):
         "past_days": past_days,
         "forecast_days": forecast_days,
     }
-    response = requests.get("https://api.open-meteo.com/v1/forecast", params=params, timeout=60)
+    response = requests.get(
+        "https://api.open-meteo.com/v1/forecast", params=params, timeout=60
+    )
     response.raise_for_status()
-    per_city = [pd.Series(c["daily"]["temperature_2m_mean"], index=c["daily"]["time"])
-                for c in response.json()]
+    per_city = [
+        pd.Series(c["daily"]["temperature_2m_mean"], index=c["daily"]["time"])
+        for c in response.json()
+    ]
     return pd.concat(per_city, axis=1).mean(axis=1)
 
 

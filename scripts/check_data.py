@@ -1,4 +1,5 @@
 """Check a consumption CSV with Great Expectations before it goes to the database."""
+
 import sys
 
 import great_expectations as gx

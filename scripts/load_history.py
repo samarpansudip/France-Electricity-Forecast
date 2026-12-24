@@ -1,21 +1,25 @@
 """Load a consumption table into the PostgreSQL table `consumption`."""
+
 import os
 
 import pandas as pd
 import psycopg
+from dotenv import load_dotenv
+
+load_dotenv()  # read the settings from the .env file
 
 CSV_PATH = "app/data/history.csv"
 
 
 def get_conn_info():
-    # Defaults work from my PC (port 5433, see docker-compose.yml).
-    # Inside Docker the DAG sets DB_HOST=db and DB_PORT=5432.
+    # From my PC the database is on localhost:5433 (see docker-compose.yml).
+    # Inside Docker, docker-compose sets DB_HOST=db and DB_PORT=5432.
     return {
         "host": os.getenv("DB_HOST", "localhost"),
         "port": int(os.getenv("DB_PORT", "5433")),
-        "user": os.getenv("POSTGRES_USER", "forecast"),
-        "password": os.getenv("POSTGRES_PASSWORD", "forecast_local_pw"),
-        "dbname": os.getenv("POSTGRES_DB", "electricity"),
+        "user": os.environ["POSTGRES_USER"],
+        "password": os.environ["POSTGRES_PASSWORD"],
+        "dbname": os.environ["POSTGRES_DB"],
     }
 
 
