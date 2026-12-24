@@ -1,4 +1,11 @@
 FROM apache/airflow:3.0.0-python3.12
 
-# extra packages used by my scripts
-RUN pip install --no-cache-dir great-expectations "psycopg[binary]"
+# LightGBM needs this system library
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+USER airflow
+
+# extra packages used by my scripts (same versions as my uv environment, so the model loads)
+RUN pip install --no-cache-dir great-expectations "psycopg[binary]" \
+    lightgbm==4.7.0 scikit-learn==1.10.0 holidays==0.111 joblib
