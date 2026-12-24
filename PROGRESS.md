@@ -14,8 +14,8 @@ Forecast France's next-day electricity consumption from RTE eCO2mix open data an
 - [x] 2 Exploration
 - [x] 3 Models
 - [x] 4 API and Docker
-- [ ] 5 Pipeline (Airflow, data checks, PostgreSQL)
-- [ ] 6 Monitoring and finish
+- [x] 5 Pipeline (Airflow, data checks, PostgreSQL)
+- [x] 6 Monitoring and finish
 
 ## Session log
 ### 2026-12-11
@@ -44,3 +44,18 @@ Forecast France's next-day electricity consumption from RTE eCO2mix open data an
 - Packaged the API in Docker (python:3.12-slim, libgomp1 for LightGBM). The container gives the same forecast as my PC.
 - Learned: the model needs the same features and the same order in training and in the API; always test with bad inputs.
 - Next: Phase 5, a pipeline (Airflow, data checks, PostgreSQL) that keeps history.csv fresh.
+
+### 2026-12-24 (Phase 5)
+- Ran PostgreSQL 15 with Docker Compose (host port 5433, password in .env, not in Git).
+- scripts/load_history.py: creates table `consumption` and loads history.csv (1,008 rows). Safe to run twice (primary key + ON CONFLICT).
+- scripts/check_data.py: 4 Great Expectations checks (no nulls, unique timestamps, consumption between 20,000 and 100,000 MW). Tested on good data (pass) and on bad data I made on purpose (fail, exit code 1).
+- Airflow DAG in Docker (UI on port 8081): download >> check >> load, daily. A failed check stops the load.
+- Learned: a primary key on the timestamp prevents duplicates; ports on one PC can clash, so I mapped 5433 and 8081; containers talk by service name.
+
+### 2026-12-24 (Phase 6, end)
+- Grafana in docker-compose (port 3001), set up from files: PostgreSQL datasource + dashboard.
+- scripts/make_forecast.py: temperature from Open-Meteo (mean of 6 cities), recent consumption from PostgreSQL, LightGBM forecast saved in table `forecasts`. Added as the 4th Airflow task (download >> check >> load >> forecast).
+- Dashboard shows actual vs forecast (1.3 to 2.4% error on 21-23 Dec).
+- Learned: lag features need enough history in the database (first run had 24% error with only 3 days of data); always compare forecasts with real values.
+- Rewrote README with dashboard screenshot, results, how it works and run instructions.
+- Project complete. Optional next: store the daily error in a table and add a Grafana alert above 4%.
